@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vitamins</title>
+
+  <!-- These lines make it look and behave like an app on the iPhone home screen -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Vitamins">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0d1730">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- PAGE 1: Today's checklist -->
+    <section id="page-today" class="page">
+      <p id="greeting" class="eyebrow"></p>
+      <h1 id="today-date"></h1>
+
+      <div id="progress" class="progress" hidden>
+        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+        <span id="today-progress"></span>
+      </div>
+
+      <div id="all-done" class="all-done" hidden>
+        <span class="all-done-icon">✦</span>
+        <span>All done for today. Well done!</span>
+      </div>
+
+      <ul id="today-list" class="checklist"></ul>
+
+      <p id="rest-day" class="empty" hidden>
+        <span class="empty-icon">☾</span>
+        Nothing is due today.<br>Enjoy your day off.
+      </p>
+      <p id="today-empty" class="empty" hidden>
+        <span class="empty-icon">✦</span>
+        You haven't added any vitamins yet.<br>
+        Tap <strong>My Vitamins</strong> below to begin.
+      </p>
+
+      <div id="not-today" class="not-today" hidden>
+        <h2>Not today</h2>
+        <ul id="not-today-list"></ul>
+      </div>
+    </section>
+
+    <!-- PAGE 2: History of past days -->
+    <section id="page-history" class="page" hidden>
+      <p class="eyebrow">Looking back</p>
+      <h1>History</h1>
+      <p class="subtitle">Tap a day to see what you missed.</p>
+      <ul id="history-list" class="history"></ul>
+      <p id="history-empty" class="empty" hidden>
+        <span class="empty-icon">☾</span>
+        Your past days will show up here, starting tomorrow.
+      </p>
+    </section>
+
+    <!-- PAGE 3: Set up your vitamin list -->
+    <section id="page-vitamins" class="page" hidden>
+      <p class="eyebrow">Your routine</p>
+      <h1>My Vitamins</h1>
+
+      <form id="vitamin-form" class="card" novalidate>
+        <h2 id="form-title">Add a vitamin</h2>
+
+        <label for="input-name">Name</label>
+        <input id="input-name" type="text" placeholder="e.g. Vitamin D" autocomplete="off">
+
+        <label for="input-amount">Amount</label>
+        <input id="input-amount" type="text" placeholder="e.g. 1 capsule" autocomplete="off">
+
+        <label>How often?</label>
+        <div class="choices" id="schedule-choices">
+          <button type="button" class="choice" data-type="daily">Every day</button>
+          <button type="button" class="choice" data-type="interval">Every few days</button>
+          <button type="button" class="choice" data-type="weekdays">Certain days</button>
+          <button type="button" class="choice" data-type="cycle">On and off</button>
+        </div>
+
+        <!-- Extra settings: only the one that matches the choice above is shown -->
+        <div class="schedule-extra" data-for="interval" hidden>
+          <div class="inline">
+            Every <input id="interval-every" type="number" min="2" max="60" value="2" inputmode="numeric"> days
+          </div>
+          <p class="hint">2 means every other day.</p>
+        </div>
+
+        <div class="schedule-extra" data-for="weekdays" hidden>
+          <div class="weekdays" id="weekday-choices">
+            <button type="button" class="day-chip" data-day="1">Mon</button>
+            <button type="button" class="day-chip" data-day="2">Tue</button>
+            <button type="button" class="day-chip" data-day="3">Wed</button>
+            <button type="button" class="day-chip" data-day="4">Thu</button>
+            <button type="button" class="day-chip" data-day="5">Fri</button>
+            <button type="button" class="day-chip" data-day="6">Sat</button>
+            <button type="button" class="day-chip" data-day="0">Sun</button>
+          </div>
+        </div>
+
+        <div class="schedule-extra" data-for="cycle" hidden>
+          <div class="inline">
+            <input id="cycle-on" type="number" min="1" max="365" value="21" inputmode="numeric"> days on,
+          </div>
+          <div class="inline">
+            then <input id="cycle-off" type="number" min="1" max="365" value="7" inputmode="numeric"> days off
+          </div>
+        </div>
+
+        <div id="start-wrap" hidden>
+          <label for="input-start" id="start-label">Starting from</label>
+          <input id="input-start" type="date">
+        </div>
+
+        <p id="form-error" class="form-error" hidden></p>
+
+        <button type="submit" id="form-submit" class="btn btn-primary">Add vitamin</button>
+        <button type="button" id="form-cancel" class="btn btn-plain" hidden>Cancel</button>
+      </form>
+
+      <ul id="vitamin-list" class="vitamins"></ul>
+
+      <div class="card backup">
+        <h2>Backup</h2>
+        <p>Your info is saved only on this phone. Save a backup now and then, so you don't lose it.</p>
+        <button type="button" id="backup-save" class="btn btn-plain">Save a backup</button>
+        <button type="button" id="backup-restore" class="btn btn-plain">Restore from a backup</button>
+        <input type="file" id="backup-file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+  </main>
+
+  <!-- Big tabs at the bottom of the screen -->
+  <nav class="tabs">
+    <button class="tab active" data-page="today">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>
+      Today
+    </button>
+    <button class="tab" data-page="history">
+      <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+      History
+    </button>
+    <button class="tab" data-page="vitamins">
+      <svg viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-40 12 12)"/><path d="M9.6 9.1l4.8 5.8" /></svg>
+      My Vitamins
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

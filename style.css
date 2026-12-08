@@ -1,0 +1,404 @@
+/* ---------- Fonts (stored with the app, so they work offline) ---------- */
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+/* ---------- Colours ---------- */
+:root {
+  --navy-deep: #0a1228;
+  --navy: #0d1730;
+  --card: #15223f;
+  --card-raised: #1b2a4c;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f4efe6;          /* warm ivory */
+  --muted: #9aa6c2;
+  --gold: #e3bf7a;          /* soft champagne gold */
+  --gold-deep: #c99a4a;
+  --gold-soft: rgba(227, 191, 122, 0.14);
+  --rose: #e8978a;
+  --rose-soft: rgba(232, 151, 138, 0.13);
+  --sage: #8fcfae;
+  --sage-soft: rgba(143, 207, 174, 0.13);
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Nunito", -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 18px;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background:
+    radial-gradient(120% 60% at 85% -10%, rgba(227, 191, 122, 0.13), transparent 60%),
+    radial-gradient(90% 50% at -10% 10%, rgba(88, 120, 200, 0.18), transparent 60%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+  background-repeat: no-repeat;
+  background-color: var(--navy-deep);
+  min-height: 100vh;
+}
+html { background-color: var(--navy-deep); }
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 120px);
+}
+
+/* ---------- Headings ---------- */
+.eyebrow {
+  margin: 0;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 1.1;
+  margin: 6px 0 18px;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+.subtitle { color: var(--muted); margin: -8px 0 22px; }
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  margin: 48px 0;
+  line-height: 1.6;
+}
+.empty-icon {
+  display: block;
+  font-size: 34px;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--card-raised), var(--card));
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 20px;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+ul { list-style: none; padding: 0; margin: 0; }
+
+/* ---------- Buttons ---------- */
+button { font-family: var(--sans); }
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 18px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: var(--navy-deep);
+  box-shadow: 0 8px 20px rgba(227, 191, 122, 0.25);
+}
+.btn-plain {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.btn:active, .check:active, .choice:active, .day-chip:active { transform: scale(0.98); }
+
+/* ---------- Progress ---------- */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* ---------- Today's checklist ---------- */
+.checklist li { margin-bottom: 12px; }
+.check {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 80px;
+  padding: 16px 18px;
+  background: linear-gradient(180deg, var(--card-raised), var(--card));
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  color: var(--text);
+  font-size: 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+.check .box {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid rgba(227, 191, 122, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--navy-deep);
+  transition: background 0.2s;
+}
+.check .name { font-weight: 700; display: block; }
+.check .amount { color: var(--muted); font-size: 16px; display: block; margin-top: 2px; }
+.check.done { background: var(--gold-soft); border-color: rgba(227, 191, 122, 0.45); }
+.check.done .box { background: var(--gold); border-color: var(--gold); }
+.check.done .name { color: var(--gold); }
+
+.all-done {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: var(--navy-deep);
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  padding: 18px 20px;
+  border-radius: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 26px rgba(227, 191, 122, 0.25);
+}
+.all-done-icon { font-size: 24px; }
+
+.not-today { margin-top: 30px; }
+.not-today h2 { color: var(--muted); font-size: 18px; }
+.not-today li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 16px;
+}
+.not-today li .next { color: var(--gold); white-space: nowrap; }
+
+/* ---------- History ---------- */
+.history li { margin-bottom: 10px; }
+.day {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 66px;
+  padding: 12px 18px;
+  background: linear-gradient(180deg, var(--card-raised), var(--card));
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--text);
+  font-size: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+.day .dot {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 17px;
+}
+.day.complete .dot { background: var(--sage-soft); color: var(--sage); }
+.day.missed .dot { background: var(--rose-soft); color: var(--rose); }
+.day.rest .dot { background: rgba(255, 255, 255, 0.06); color: var(--muted); }
+.day .label { flex: 1; font-weight: 700; }
+.day .score { color: var(--muted); font-size: 16px; }
+.day-detail {
+  margin: 6px 4px 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--rose-soft);
+}
+.day-detail.ok { background: var(--sage-soft); }
+.day-detail.rest { background: rgba(255, 255, 255, 0.05); }
+
+/* ---------- My Vitamins form ---------- */
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--muted);
+  margin: 16px 0 8px;
+}
+input[type="text"], input[type="date"], input[type="number"] {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  font-family: var(--sans);
+  font-size: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--text);
+  color-scheme: dark;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+input::placeholder { color: rgba(154, 166, 194, 0.6); }
+
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice, .day-chip {
+  min-height: 54px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.choice.selected, .day-chip.selected {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.schedule-extra {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.18);
+}
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  margin: 4px 0;
+}
+.inline input[type="number"] { width: 84px; text-align: center; }
+.hint { color: var(--muted); font-size: 15px; margin: 8px 0 0; }
+.weekdays { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.day-chip { min-height: 50px; font-size: 15px; }
+
+.form-error {
+  color: var(--rose);
+  font-weight: 700;
+  margin: 14px 0 0;
+}
+
+/* ---------- My Vitamins list ---------- */
+.vitamins li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(180deg, var(--card-raised), var(--card));
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 12px 12px 12px 18px;
+  margin-bottom: 10px;
+}
+.vitamins .info { flex: 1; min-width: 0; }
+.vitamins .name { font-weight: 700; display: block; }
+.vitamins .amount { color: var(--muted); font-size: 15px; display: block; }
+.vitamins .when { color: var(--gold); font-size: 14px; font-weight: 700; display: block; margin-top: 3px; }
+.small-btn {
+  min-width: 70px;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.small-btn.delete { color: var(--rose); }
+.backup p { color: var(--muted); margin: 0; line-height: 1.5; }
+
+/* ---------- Bottom tabs ---------- */
+.tabs {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  background: rgba(10, 18, 40, 0.85);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab {
+  flex: 1;
+  min-height: 74px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.tab svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tab.active { color: var(--gold); }
