@@ -17,8 +17,30 @@
 
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="loading">
   <main>
+    <!-- SIGN-IN SCREEN: shown when you're not signed in -->
+    <section id="page-auth" class="page auth" hidden>
+      <img src="icon.png" alt="" class="auth-logo">
+      <p class="eyebrow">Welcome</p>
+      <h1>Your daily vitamins</h1>
+      <p class="subtitle">Sign in to see your vitamins on any device.</p>
+
+      <form id="auth-form" class="card" novalidate>
+        <label for="auth-email">Email</label>
+        <input id="auth-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+        <label for="auth-password">Password</label>
+        <input id="auth-password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+
+        <p id="auth-error" class="form-error" hidden></p>
+        <p id="auth-info" class="form-info" hidden></p>
+
+        <button type="submit" class="btn btn-primary">Sign in</button>
+        <button type="button" id="auth-signup" class="btn btn-plain">Create a new account</button>
+        <button type="button" id="auth-forgot" class="link-btn">Forgot your password?</button>
+      </form>
+    </section>
+
     <!-- PAGE 1: Today's checklist -->
     <section id="page-today" class="page">
       <p id="greeting" class="eyebrow"></p>
@@ -128,9 +150,15 @@
 
       <ul id="vitamin-list" class="vitamins"></ul>
 
+      <div id="account-card" class="card account" hidden>
+        <h2>Your account</h2>
+        <p>Signed in as <strong id="account-email"></strong>. Your info is saved to your account, so you'll see it on any device you sign in on.</p>
+        <button type="button" id="sign-out" class="btn btn-plain">Sign out</button>
+      </div>
+
       <div class="card backup">
         <h2>Backup</h2>
-        <p>Your info is saved only on this phone. Save a backup now and then, so you don't lose it.</p>
+        <p>Save a copy of all your info as a file, just in case.</p>
         <button type="button" id="backup-save" class="btn btn-plain">Save a backup</button>
         <button type="button" id="backup-restore" class="btn btn-plain">Restore from a backup</button>
         <input type="file" id="backup-file" accept=".json,application/json" hidden>
@@ -155,5 +183,8 @@
   </nav>
 
   <script src="app.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase.js"></script>
+  <script src="cloud.js"></script>
 </body>
 </html>

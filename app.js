@@ -28,11 +28,28 @@ function load() {
   return { vitamins: [], days: {} };
 }
 
+let data = load();
+let lastSaved = JSON.stringify(data);
+
+// Saves on this device, and to your account if you're signed in (see cloud.js)
 function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  const json = JSON.stringify(data);
+  if (json === lastSaved) return; // nothing changed
+  lastSaved = json;
+  localStorage.setItem(STORAGE_KEY, json);
+  if (window.cloudSave) window.cloudSave(data);
 }
 
-let data = load();
+// Used by cloud.js when your data arrives from your account
+function replaceData(newData) {
+  data = {
+    vitamins: Array.isArray(newData.vitamins) ? newData.vitamins : [],
+    days: newData.days || {}
+  };
+  lastSaved = JSON.stringify(data);
+  localStorage.setItem(STORAGE_KEY, lastSaved);
+  if (appStarted) renderAll();
+}
 
 // ---------- Dates ----------
 
@@ -514,9 +531,15 @@ setInterval(checkForNewDay, 60 * 1000);
 
 // ---------- Start ----------
 
-resetForm();
-// First time with an empty list: open on "My Vitamins" so you can set up
-showPage(data.vitamins.length === 0 ? "vitamins" : "today");
+// cloud.js calls this once you're signed in (or straight away if accounts aren't set up)
+let appStarted = false;
+function startApp() {
+  appStarted = true;
+  document.body.classList.remove("loading");
+  resetForm();
+  // First time with an empty list: open on "My Vitamins" so you can set up
+  showPage(data.vitamins.length === 0 ? "vitamins" : "today");
+}
 
 // Lets the app open instantly and work without internet
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

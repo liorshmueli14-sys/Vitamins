@@ -2,8 +2,8 @@
 // so it opens instantly and works without internet.
 // If you change the app later, bump the version number below
 // so phones pick up the new copy.
-const CACHE = "vitamins-v2";
-const FILES = ["./", "index.html", "style.css", "app.js", "manifest.json", "icon.png",
+const CACHE = "vitamins-v4";
+const FILES = ["./", "index.html", "style.css", "app.js", "manifest.json", "icon.png", "cloud.js", "firebase.js", "firebase-config.js",
   "fonts/fraunces.woff2", "fonts/nunito.woff2"];
 
 self.addEventListener("install", (event) => {
@@ -22,7 +22,9 @@ self.addEventListener("activate", (event) => {
 
 // Try the internet first (to get updates), and fall back to the saved copy when offline
 self.addEventListener("fetch", (event) => {
+  // Only handle the app's own files (never Firebase's online traffic)
   if (event.request.method !== "GET") return;
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(
     fetch(event.request)
       .then((response) => {
